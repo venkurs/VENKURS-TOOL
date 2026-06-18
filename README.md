@@ -123,3 +123,15 @@ Helm chart: `k8s/helm/osint-dominion/`. Production values: `k8s/helm/values-prod
 ## License
 
 MIT — see [LICENSE](LICENSE). No warranty; lawful use only.
+
+## Публикация на GitHub
+
+Полная инструкция на русском: **[docs/GITHUB.ru.md](docs/GITHUB.ru.md)**  
+Репозиторий: https://github.com/venkurs/osint-dominion
+
+```bash
+bash scripts/prepare-github.sh
+git remote add origin git@github.com:venkurs/osint-dominion.git
+git push -u origin main
+```
+# VENKURS-TOOL
