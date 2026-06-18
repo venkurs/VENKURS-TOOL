@@ -1,0 +1,9 @@
+# Placeholder — full Helm chart in Phase 5
+# Spec: §5 Deployment — Kubernetes + Helm + Crossplane
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ares
+  labels:
+    app.kubernetes.io/part-of: osint-dominion

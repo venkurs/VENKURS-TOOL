@@ -1,0 +1,8 @@
+{
+  "token_hmac_secret_key": "dev_centrifugo_secret_change_in_production",
+  "api_key": "dev_api_key",
+  "admin": true,
+  "admin_password": "admin",
+  "admin_secret": "dev_admin_secret",
+  "allowed_origins": ["http://localhost:3000"]
+}

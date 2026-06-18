@@ -1,0 +1,50 @@
+replicaCount: 2
+
+image:
+  api:
+    repository: osint-dominion/api
+    tag: latest
+  worker:
+    repository: osint-dominion/worker
+    tag: latest
+  agents:
+    repository: osint-dominion/agents
+    tag: latest
+  frontend:
+    repository: osint-dominion/frontend
+    tag: latest
+
+service:
+  apiPort: 8080
+  frontendPort: 3000
+
+ingress:
+  enabled: true
+  host: ares.local
+  tls: true
+
+resources:
+  api:
+    limits:
+      cpu: "2"
+      memory: 2Gi
+  worker:
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+env:
+  COMPLIANCE_MODE: strict
+  MTLS_ENABLED: "true"
+  PQC_ENABLED: "true"
+
+neo4j:
+  enabled: true
+  uri: bolt://neo4j:7687
+
+qdrant:
+  enabled: true
+  url: http://qdrant:6333
+
+temporal:
+  host: temporal:7233

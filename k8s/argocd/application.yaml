@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: osint-dominion-ares
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/venkurs/osint-dominion.git
+    targetRevision: main
+    path: k8s/helm/osint-dominion
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ares
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

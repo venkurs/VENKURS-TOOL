@@ -1,0 +1,52 @@
+syntax = "proto3";
+package ares.v1;
+option go_package = "github.com/osint-dominion/ares/api/proto/aresv1";
+
+// Spec: §4 gRPC API
+service InvestigationService {
+  rpc CreateInvestigation(CreateInvestigationRequest) returns (Investigation);
+  rpc RunInvestigation(RunInvestigationRequest) returns (RunInvestigationResponse);
+  rpc GetEntityGraph(GetEntityGraphRequest) returns (EntityGraph);
+}
+
+message CreateInvestigationRequest {
+  string title = 1;
+  string target = 2;
+}
+
+message Investigation {
+  string id = 1;
+  string title = 2;
+  string target = 3;
+  string status = 4;
+}
+
+message RunInvestigationRequest {
+  string investigation_id = 1;
+}
+
+message RunInvestigationResponse {
+  string status = 1;
+  repeated string collectors = 2;
+}
+
+message GetEntityGraphRequest {
+  string entity_id = 1;
+}
+
+message EntityGraph {
+  string id = 1;
+  repeated GraphNode nodes = 2;
+  repeated GraphEdge edges = 3;
+}
+
+message GraphNode {
+  string id = 1;
+  string label = 2;
+}
+
+message GraphEdge {
+  string id = 1;
+  string source = 2;
+  string target = 3;
+}

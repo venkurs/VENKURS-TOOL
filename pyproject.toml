@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ares-agents"
+version = "0.2.0"
+description = "LangGraph agents for OSINT Dominion"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=0.2.60",
+    "langchain>=0.3.14",
+    "langchain-openai>=0.2.14",
+    "langchain-community>=0.3.14",
+    "langchain-ollama>=0.2.2",
+    "pydantic>=2.10.4",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.4", "ruff>=0.8.4"]
+bot = ["aiogram>=3.15.0"]
+face = ["opencv-python-headless>=4.10.0"]
+messenger = ["telethon>=1.38.0"]
+export = ["weasyprint>=63.0"]
+
+[project.scripts]
+ares-supervisor = "agents.supervisor:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agents"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"internal/agents/agents" = "agents"
+
+[tool.hatch.build.targets.sdist]
+include = ["internal/agents/agents", "pyproject.toml", "README.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

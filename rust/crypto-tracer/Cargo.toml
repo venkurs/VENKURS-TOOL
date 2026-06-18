@@ -1,0 +1,19 @@
+# On-chain / cross-chain crypto tracing heuristics
+# Spec: §3 Crypto analysis — GraphSense-style, cross-chain correlation
+
+[package]
+name = "ares-crypto-tracer"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+reqwest = { workspace = true }
+
+[lib]
+name = "ares_crypto_tracer"
+path = "src/lib.rs"

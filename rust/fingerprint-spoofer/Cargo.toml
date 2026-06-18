@@ -1,0 +1,16 @@
+# Browser fingerprint spoofing profiles (canvas, WebGL, WebRTC, etc.)
+# Spec: §1 Human emulation, creepjs-resistant fingerprints
+
+[package]
+name = "ares-fingerprint-spoofer"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+
+[lib]
+name = "ares_fingerprint_spoofer"
+path = "src/lib.rs"

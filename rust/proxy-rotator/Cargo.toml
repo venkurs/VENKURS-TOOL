@@ -1,0 +1,25 @@
+# ML-based anti-ban proxy rotation + health checking
+# Spec: §1 Proxy rotator on Rust, dynamic fingerprint rotation
+
+[package]
+name = "ares-proxy-rotator"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+axum = { workspace = true }
+reqwest = { workspace = true }
+
+[lib]
+name = "ares_proxy_rotator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ares-proxy-rotator"
+path = "src/main.rs"

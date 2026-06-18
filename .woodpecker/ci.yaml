@@ -1,0 +1,19 @@
+when:
+  - event: push
+    branch: main
+
+steps:
+  go-test:
+    image: golang:1.23
+    commands:
+      - go mod tidy
+      - go test ./...
+  rust-test:
+    image: rust:1.83
+    commands:
+      - cargo test --workspace
+  python-lint:
+    image: python:3.12
+    commands:
+      - pip install ruff -q
+      - ruff check internal/agents/agents || true

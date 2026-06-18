@@ -1,0 +1,23 @@
+# High-throughput HTML/JSON/binary parsers for collector pipelines
+# Spec: §1 Rust hot paths, §3 Parsers
+
+[package]
+name = "ares-parser"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+
+[lib]
+name = "ares_parser"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ares-parser"
+path = "src/main.rs"

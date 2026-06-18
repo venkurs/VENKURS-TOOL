@@ -1,0 +1,11 @@
+replicaCount: 3
+ingress:
+  host: ares.production.example
+env:
+  COMPLIANCE_MODE: strict
+  LOG_LEVEL: info
+resources:
+  api:
+    limits:
+      cpu: "4"
+      memory: 4Gi
